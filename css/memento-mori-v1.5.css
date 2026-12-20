@@ -453,3 +453,25 @@
 .mm-combate .mm-columns > br {
     display: none !important;
 }
+
+/* 15 — COMPATIBILIDAD DE ELEMENTOS INTERNOS */
+
+.mm-combate .mm-stats > br,
+.mm-combate .mm-panel > br,
+.mm-combate .mm-content > br,
+.mm-combate .mm-item > br,
+.mm-combate .mm-header > br,
+.mm-combate .mm-footer > br,
+.mm-combate .mm-health > br,
+.mm-combate .mm-counter > br,
+.mm-combate details > br {
+    display: none !important;
+}
+
+/* DISTRIBUCIÓN MÓVIL */
+
+@media (max-width: 600px) {
+    .mm-combate .mm-columns > .mm-panel {
+        flex: 1 1 100%;
+    }
+}
