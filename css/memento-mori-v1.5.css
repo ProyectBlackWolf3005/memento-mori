@@ -432,3 +432,9 @@
         height: 220px;
     }
 }
+
+/* 14 — COMPATIBILIDAD CON EL FORO */
+
+.mm-combate br {
+    display: none;
+}
