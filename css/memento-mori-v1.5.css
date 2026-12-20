@@ -385,34 +385,32 @@
 
 /* 11 — IMAGEN DEL ADVERSARIO */
 
-.mm-combate .mm-portrait {
+.mm-portrait {
     position: relative;
-    flex: 1 1 120px;
-    min-height: 120px;
-    margin-top: 12px;
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: auto;
     padding: 6px;
     border: 1px solid var(--border);
     background: var(--background);
 }
 
-.mm-combate .mm-portrait img {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: calc(100% - 12px);
-    height: calc(100% - 28px);
-    max-width: none;
+.mm-portrait img {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-width: 100%;
     max-height: none;
     object-fit: contain;
     object-position: center;
-    display: block;
 }
 
-.mm-combate .mm-portrait-label {
-    position: absolute;
-    right: 0;
-    bottom: 4px;
-    left: 0;
+.mm-portrait-label {
+    position: static;
+    margin-top: 8px;
+    padding-bottom: 4px;
     color: var(--accent);
     text-align: center;
     font-size: 8px;
