@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap');
+
 /* ==================================================
    MEMENTO MORI — V1.5
    Combat Interface | Ethan Fraser
@@ -34,7 +36,7 @@
 
 .mm-combate b,
 .mm-combate strong {
-    color: inherit;
+    color: inherit !important;
 }
 
 .mm-combate i,
@@ -44,14 +46,14 @@
 
 /* 02 — ENCABEZADO */
 
-.mm-header {
+.mm-combate .mm-header {
     padding: 4px 0 14px;
     margin-bottom: 12px;
     border-bottom: 1px solid var(--player-border);
     text-align: center;
 }
 
-.mm-emblem {
+.mm-combate .mm-emblem {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,20 +66,29 @@
     font-size: 15px;
 }
 
-.mm-title {
-    color: #dedde5;
-    font: bold 23px Georgia, serif;
-    letter-spacing: 4px;
+.mm-combate .mm-emblem em {
+    color: var(--player-accent) !important;
 }
 
-.mm-subtitle {
+.mm-combate .mm-title {
+    color: #dedde5;
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.4;
+}
+
+.mm-combate .mm-subtitle {
     margin-top: 5px;
     color: var(--player-accent);
+    font-family: 'Cinzel', Georgia, serif;
     font-size: 9px;
+    font-weight: 600;
     letter-spacing: 4px;
 }
 
-.mm-quote {
+.mm-combate .mm-quote {
     margin-top: 5px;
     color: var(--muted);
     font: italic 11px Georgia, serif;
@@ -85,30 +96,34 @@
 
 /* 03 — COLUMNAS */
 
-.mm-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.mm-combate .mm-columns {
+    display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
+    justify-content: center;
     gap: 12px;
 }
 
-.mm-panel {
+.mm-combate .mm-columns > .mm-panel {
     display: flex;
     flex-direction: column;
+    flex: 1 1 250px;
     min-width: 0;
+    max-width: 100%;
+    margin: 0;
     padding: 10px;
     border: 1px solid var(--border);
     background: var(--panel);
 }
 
-.mm-player {
+.mm-combate .mm-player {
     --accent: var(--player-accent);
     --border: var(--player-border);
     --panel: var(--player-bg);
     --surface: #1c1d24;
 }
 
-.mm-enemy {
+.mm-combate .mm-enemy {
     --accent: var(--enemy-accent);
     --border: var(--enemy-border);
     --panel: var(--enemy-bg);
@@ -117,53 +132,59 @@
 
 /* 04 — IDENTIDAD */
 
-.mm-identity {
+.mm-combate .mm-identity {
     padding: 4px 0 12px;
     text-align: center;
 }
 
-.mm-role {
+.mm-combate .mm-role {
     color: var(--accent);
+    font-family: 'Cinzel', Georgia, serif;
     font-size: 9px;
+    font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-.mm-name {
+.mm-combate .mm-name {
     margin: 5px 0;
     color: #e2e0e6;
-    font: bold 23px Georgia, serif;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.mm-level {
+.mm-combate .mm-level {
     color: var(--muted);
     font-size: 11px;
 }
 
 /* 05 — VITALIDAD Y PROGRESO */
 
-.mm-health {
+.mm-combate .mm-health {
     padding: 9px;
     border: 1px solid var(--border);
     background: var(--surface);
     text-align: center;
 }
 
-.mm-health-label {
+.mm-combate .mm-health-label {
     color: var(--accent);
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
-.mm-health-value {
+.mm-combate .mm-health-value {
     color: var(--accent);
     font-size: 26px;
     font-weight: bold;
     line-height: 1.3;
 }
 
-.mm-health-value small {
+.mm-combate .mm-health-value small {
+    color: var(--accent);
     font-size: 13px;
     font-weight: normal;
 }
@@ -194,14 +215,14 @@
     background: var(--accent);
 }
 
-.mm-calculation {
+.mm-combate .mm-calculation {
     color: var(--muted);
     font-size: 10px;
 }
 
 /* 06 — SEPARADORES */
 
-.mm-section {
+.mm-combate .mm-section {
     margin: 12px 0 7px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--border);
@@ -213,14 +234,14 @@
 
 /* 07 — REGISTRO DE TURNO */
 
-.mm-action {
+.mm-combate .mm-action {
     margin-bottom: 4px;
     padding: 8px;
     background: var(--surface);
     border-left: 2px solid var(--accent);
 }
 
-.mm-action-head {
+.mm-combate .mm-action-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -228,11 +249,12 @@
     font-weight: bold;
 }
 
-.mm-result {
+.mm-combate .mm-result {
+    color: var(--accent);
     font-size: 19px;
 }
 
-.mm-formula {
+.mm-combate .mm-formula {
     margin-top: 4px;
     color: var(--text);
     font-size: 11px;
@@ -240,42 +262,50 @@
 
 /* 08 — ATRIBUTOS */
 
-.mm-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.mm-combate .mm-stats {
+    display: flex;
+    flex-wrap: wrap;
     gap: 3px;
 }
 
-.mm-enemy .mm-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.mm-stat {
+.mm-combate .mm-stat {
+    min-width: 0;
+    margin: 0;
     padding: 7px 2px;
     background: var(--surface);
     text-align: center;
 }
 
-.mm-stat em {
+.mm-combate .mm-player .mm-stat {
+    flex: 0 0 calc((100% - 6px) / 3);
+}
+
+.mm-combate .mm-enemy .mm-stat {
+    flex: 0 0 calc((100% - 3px) / 2);
+}
+
+.mm-combate .mm-stat em {
     display: block;
-    color: var(--accent);
+    color: var(--accent) !important;
     font-size: 15px;
 }
 
-.mm-stat b {
+.mm-combate .mm-stat b {
     display: block;
+    color: var(--text) !important;
     font-size: 19px;
     font-weight: normal;
 }
 
-.mm-stat small {
+.mm-combate .mm-stat small {
     display: block;
+    color: var(--text);
     font-size: 10px;
 }
 
 /* 09 — INFORMACIÓN Y BONIFICACIONES */
 
-.mm-row {
+.mm-combate .mm-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -284,17 +314,17 @@
     font-size: 11px;
 }
 
-.mm-row b {
-    color: var(--accent);
+.mm-combate .mm-row b {
+    color: var(--accent) !important;
 }
 
-.mm-counter {
+.mm-combate .mm-counter {
     margin-top: 4px;
     padding: 6px 8px;
     background: var(--surface);
 }
 
-.mm-counter progress {
+.mm-combate .mm-counter progress {
     margin: 4px 0 1px;
 }
 
@@ -308,25 +338,29 @@
 
 .mm-combate summary {
     padding: 8px 3px;
-    color: var(--accent);
+    color: var(--accent) !important;
     font-size: 12px;
     cursor: pointer;
 }
 
-.mm-content {
+.mm-combate summary::marker {
+    color: var(--accent);
+}
+
+.mm-combate .mm-content {
     padding: 0 8px;
     background: var(--surface);
 }
 
-.mm-item {
+.mm-combate .mm-item {
     padding: 8px 0;
 }
 
-.mm-item + .mm-item {
+.mm-combate .mm-item + .mm-item {
     border-top: 1px solid var(--border);
 }
 
-.mm-item-head {
+.mm-combate .mm-item-head {
     display: flex;
     justify-content: space-between;
     gap: 8px;
@@ -334,11 +368,15 @@
     font-size: 11px;
 }
 
-.mm-item-head span {
-    color: var(--text);
+.mm-combate .mm-item-head b {
+    color: var(--accent) !important;
 }
 
-.mm-description {
+.mm-combate .mm-item-head span {
+    color: var(--text) !important;
+}
+
+.mm-combate .mm-description {
     margin-top: 4px;
     color: var(--text);
     font-size: 11px;
@@ -347,7 +385,7 @@
 
 /* 11 — IMAGEN DEL ADVERSARIO */
 
-.mm-portrait {
+.mm-combate .mm-portrait {
     position: relative;
     flex: 1 1 120px;
     min-height: 120px;
@@ -357,7 +395,7 @@
     background: var(--background);
 }
 
-.mm-portrait img {
+.mm-combate .mm-portrait img {
     position: absolute;
     top: 6px;
     left: 6px;
@@ -370,7 +408,7 @@
     display: block;
 }
 
-.mm-portrait-label {
+.mm-combate .mm-portrait-label {
     position: absolute;
     right: 0;
     bottom: 4px;
@@ -383,129 +421,87 @@
 
 /* 12 — PIE DE PÁGINA */
 
-.mm-footer {
+.mm-combate .mm-footer {
     margin-top: 12px;
     padding: 10px 0 2px;
     border-top: 1px solid var(--player-border);
     text-align: center;
 }
 
-.mm-footer-symbol {
+.mm-combate .mm-footer-symbol {
     color: var(--player-accent);
     font-size: 12px;
 }
 
-.mm-footer-quote {
+.mm-combate .mm-footer-quote {
     margin: 5px 0;
     color: var(--player-accent);
     font: italic 12px Georgia, serif;
 }
 
-.mm-footer-signature {
+.mm-combate .mm-footer-signature {
     color: var(--muted);
     font-size: 9px;
     letter-spacing: 2px;
 }
 
-/* 13 — ADAPTACIÓN MÓVIL */
+/* 13 — AISLAMIENTO CROMÁTICO */
+
+.mm-combate .mm-panel em,
+.mm-combate .mm-panel summary em {
+    color: var(--accent) !important;
+}
+
+/* 14 — COMPATIBILIDAD CON EL FORO */
+
+.mm-combate > br,
+.mm-combate .mm-columns > br,
+.mm-combate .mm-panel > br,
+.mm-combate .mm-identity > br,
+.mm-combate .mm-header > br,
+.mm-combate .mm-health > br,
+.mm-combate .mm-action > br,
+.mm-combate .mm-action-head > br,
+.mm-combate .mm-stats > br,
+.mm-combate .mm-stat > br,
+.mm-combate .mm-row > br,
+.mm-combate .mm-counter > br,
+.mm-combate details > br,
+.mm-combate .mm-content > br,
+.mm-combate .mm-item > br,
+.mm-combate .mm-item-head > br,
+.mm-combate .mm-portrait > br,
+.mm-combate .mm-footer > br {
+    display: none !important;
+}
+
+/* 15 — ADAPTACIÓN MÓVIL */
 
 @media (max-width: 600px) {
+
     .mm-combate {
         padding: 8px;
     }
 
-    .mm-columns {
-        grid-template-columns: minmax(0, 1fr);
+    .mm-combate .mm-columns {
         gap: 10px;
     }
 
-    .mm-panel {
+    .mm-combate .mm-columns > .mm-panel {
+        flex: 1 1 100%;
         padding: 10px;
     }
 
-    .mm-title {
+    .mm-combate .mm-title {
         font-size: 21px;
     }
 
-    .mm-portrait {
+    .mm-combate .mm-portrait {
         flex: none;
         height: 220px;
     }
 }
 
-/* 14 — COMPATIBILIDAD CON EL FORO */
-
-.mm-combate .mm-columns {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    justify-content: center;
-    gap: 12px;
-}
-
-.mm-combate .mm-columns > .mm-panel {
-    flex: 1 1 250px;
-    min-width: 0;
-    max-width: 100%;
-    margin: 0;
-}
-
-.mm-combate .mm-columns > br {
-    display: none !important;
-}
-
-/* 15 — COMPATIBILIDAD DE ELEMENTOS INTERNOS */
-
-.mm-combate .mm-stats > br,
-.mm-combate .mm-panel > br,
-.mm-combate .mm-content > br,
-.mm-combate .mm-item > br,
-.mm-combate .mm-header > br,
-.mm-combate .mm-footer > br,
-.mm-combate .mm-health > br,
-.mm-combate .mm-counter > br,
-.mm-combate details > br {
-    display: none !important;
-}
-
-/* 16 — AISLAMIENTO DEL ESTILO DEL FORO */
-
-.mm-combate .mm-stat b {
-    color: var(--text) !important;
-}
-
-.mm-combate .mm-row b,
-.mm-combate .mm-item-head b {
-    color: var(--accent) !important;
-}
-
-.mm-combate .mm-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-}
-
-.mm-combate .mm-player .mm-stat {
-    flex: 0 0 calc((100% - 6px) / 3);
-}
-
-.mm-combate .mm-enemy .mm-stat {
-    flex: 0 0 calc((100% - 3px) / 2);
-}
-
-.mm-combate .mm-stat {
-    min-width: 0;
-    margin: 0;
-}
-
-.mm-combate .mm-stats > br {
-    display: none !important;
-}
-
-/* DISTRIBUCIÓN MÓVIL */
-
-@media (max-width: 600px) {
-    .mm-combate .mm-columns > .mm-panel {
-        flex: 1 1 100%;
-    }
-}
+/* ==================================================
+   END — MEMENTO MORI V1.5
+   ================================================== */
