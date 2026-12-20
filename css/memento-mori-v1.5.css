@@ -468,6 +468,40 @@
     display: none !important;
 }
 
+/* 16 — AISLAMIENTO DEL ESTILO DEL FORO */
+
+.mm-combate .mm-stat b {
+    color: var(--text) !important;
+}
+
+.mm-combate .mm-row b,
+.mm-combate .mm-item-head b {
+    color: var(--accent) !important;
+}
+
+.mm-combate .mm-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.mm-combate .mm-player .mm-stat {
+    flex: 0 0 calc((100% - 6px) / 3);
+}
+
+.mm-combate .mm-enemy .mm-stat {
+    flex: 0 0 calc((100% - 3px) / 2);
+}
+
+.mm-combate .mm-stat {
+    min-width: 0;
+    margin: 0;
+}
+
+.mm-combate .mm-stats > br {
+    display: none !important;
+}
+
 /* DISTRIBUCIÓN MÓVIL */
 
 @media (max-width: 600px) {
