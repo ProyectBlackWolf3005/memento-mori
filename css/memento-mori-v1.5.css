@@ -1,0 +1,28 @@
+/* ==========================================
+   MEMENTO MORI
+   Version 1.5 - Prueba de alojamiento
+   ========================================== */
+
+.mm-test {
+    width: 280px;
+    max-width: 100%;
+    margin: 10px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #15161c;
+    border: 1px solid #aaa5c2;
+    color: #aaa5c2;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.mm-test span {
+    display: block;
+    margin-top: 10px;
+    color: #bc8585;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
