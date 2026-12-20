@@ -435,6 +435,21 @@
 
 /* 14 — COMPATIBILIDAD CON EL FORO */
 
-.mm-combate br {
-    display: none;
+.mm-combate .mm-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+}
+
+.mm-combate .mm-columns > .mm-panel {
+    flex: 1 1 250px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+
+.mm-combate .mm-columns > br {
+    display: none !important;
 }
