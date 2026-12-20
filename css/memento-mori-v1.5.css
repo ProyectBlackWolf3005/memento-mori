@@ -1,28 +1,434 @@
-/* ==========================================
-   MEMENTO MORI
-   Version 1.5 - Prueba de alojamiento
-   ========================================== */
+/* ==================================================
+   MEMENTO MORI — V1.5
+   Combat Interface | Ethan Fraser
+   ================================================== */
 
-.mm-test {
-    width: 280px;
-    max-width: 100%;
-    margin: 10px auto;
-    padding: 20px;
+/* 01 — CONFIGURACIÓN GENERAL */
+
+.mm-combate {
+    --background: #121318;
+    --player-bg: #15161c;
+    --enemy-bg: #191619;
+    --player-accent: #aaa5c2;
+    --enemy-accent: #bc8585;
+    --player-border: #494d5c;
+    --enemy-border: #594247;
+    --text: #d5d4da;
+    --muted: #929098;
+
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 12px;
     box-sizing: border-box;
-    background: #15161c;
-    border: 1px solid #aaa5c2;
-    color: #aaa5c2;
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 24px;
-    letter-spacing: 3px;
+    background: var(--background);
+    border: 1px solid var(--player-border);
+    color: var(--text);
+    font: 12px/1.5 Arial, sans-serif;
+    text-align: left;
 }
 
-.mm-test span {
-    display: block;
-    margin-top: 10px;
-    color: #bc8585;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
+.mm-combate * {
+    box-sizing: border-box;
+}
+
+.mm-combate b,
+.mm-combate strong {
+    color: inherit;
+}
+
+.mm-combate i,
+.mm-combate em {
+    margin: 0;
+}
+
+/* 02 — ENCABEZADO */
+
+.mm-header {
+    padding: 4px 0 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--player-border);
+    text-align: center;
+}
+
+.mm-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 10px;
+    border: 1px solid var(--player-accent);
+    border-radius: 50%;
+    color: var(--player-accent);
+    font-size: 15px;
+}
+
+.mm-title {
+    color: #dedde5;
+    font: bold 23px Georgia, serif;
+    letter-spacing: 4px;
+}
+
+.mm-subtitle {
+    margin-top: 5px;
+    color: var(--player-accent);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.mm-quote {
+    margin-top: 5px;
+    color: var(--muted);
+    font: italic 11px Georgia, serif;
+}
+
+/* 03 — COLUMNAS */
+
+.mm-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+}
+
+.mm-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.mm-player {
+    --accent: var(--player-accent);
+    --border: var(--player-border);
+    --panel: var(--player-bg);
+    --surface: #1c1d24;
+}
+
+.mm-enemy {
+    --accent: var(--enemy-accent);
+    --border: var(--enemy-border);
+    --panel: var(--enemy-bg);
+    --surface: #241e22;
+}
+
+/* 04 — IDENTIDAD */
+
+.mm-identity {
+    padding: 4px 0 12px;
+    text-align: center;
+}
+
+.mm-role {
+    color: var(--accent);
+    font-size: 9px;
     letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mm-name {
+    margin: 5px 0;
+    color: #e2e0e6;
+    font: bold 23px Georgia, serif;
+}
+
+.mm-level {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* 05 — VITALIDAD Y PROGRESO */
+
+.mm-health {
+    padding: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+}
+
+.mm-health-label {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mm-health-value {
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.mm-health-value small {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.mm-combate progress {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 5px;
+    margin: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: #101115;
+    accent-color: var(--accent);
+    overflow: hidden;
+}
+
+.mm-combate progress::-webkit-progress-bar {
+    background: #101115;
+}
+
+.mm-combate progress::-webkit-progress-value {
+    background: var(--accent);
+}
+
+.mm-combate progress::-moz-progress-bar {
+    background: var(--accent);
+}
+
+.mm-calculation {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* 06 — SEPARADORES */
+
+.mm-section {
+    margin: 12px 0 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* 07 — REGISTRO DE TURNO */
+
+.mm-action {
+    margin-bottom: 4px;
+    padding: 8px;
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+}
+
+.mm-action-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.mm-result {
+    font-size: 19px;
+}
+
+.mm-formula {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 11px;
+}
+
+/* 08 — ATRIBUTOS */
+
+.mm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.mm-enemy .mm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mm-stat {
+    padding: 7px 2px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.mm-stat em {
+    display: block;
+    color: var(--accent);
+    font-size: 15px;
+}
+
+.mm-stat b {
+    display: block;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.mm-stat small {
+    display: block;
+    font-size: 10px;
+}
+
+/* 09 — INFORMACIÓN Y BONIFICACIONES */
+
+.mm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 11px;
+}
+
+.mm-row b {
+    color: var(--accent);
+}
+
+.mm-counter {
+    margin-top: 4px;
+    padding: 6px 8px;
+    background: var(--surface);
+}
+
+.mm-counter progress {
+    margin: 4px 0 1px;
+}
+
+/* 10 — DESPLEGABLES */
+
+.mm-combate details {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.mm-combate summary {
+    padding: 8px 3px;
+    color: var(--accent);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.mm-content {
+    padding: 0 8px;
+    background: var(--surface);
+}
+
+.mm-item {
+    padding: 8px 0;
+}
+
+.mm-item + .mm-item {
+    border-top: 1px solid var(--border);
+}
+
+.mm-item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.mm-item-head span {
+    color: var(--text);
+}
+
+.mm-description {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* 11 — IMAGEN DEL ADVERSARIO */
+
+.mm-portrait {
+    position: relative;
+    flex: 1 1 120px;
+    min-height: 120px;
+    margin-top: 12px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    background: var(--background);
+}
+
+.mm-portrait img {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 28px);
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.mm-portrait-label {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    color: var(--accent);
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* 12 — PIE DE PÁGINA */
+
+.mm-footer {
+    margin-top: 12px;
+    padding: 10px 0 2px;
+    border-top: 1px solid var(--player-border);
+    text-align: center;
+}
+
+.mm-footer-symbol {
+    color: var(--player-accent);
+    font-size: 12px;
+}
+
+.mm-footer-quote {
+    margin: 5px 0;
+    color: var(--player-accent);
+    font: italic 12px Georgia, serif;
+}
+
+.mm-footer-signature {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* 13 — ADAPTACIÓN MÓVIL */
+
+@media (max-width: 600px) {
+    .mm-combate {
+        padding: 8px;
+    }
+
+    .mm-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .mm-panel {
+        padding: 10px;
+    }
+
+    .mm-title {
+        font-size: 21px;
+    }
+
+    .mm-portrait {
+        flex: none;
+        height: 220px;
+    }
 }
