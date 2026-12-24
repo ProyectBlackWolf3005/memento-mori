@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap');
 
 /* ==================================================
-   MEMENTO MORI — NARRATIVE V1.1
+   MEMENTO MORI — NARRATIVE V1.2
    Ethan Fraser · Legacy of Thanatos
    ================================================== */
 
@@ -12,7 +12,8 @@
     --mmr-background: #131418;
     --mmr-border: #343640;
     --mmr-accent: #aaa5c2;
-    --mmr-text: #d5d4da;
+    --mmr-title-color: #d5d4da;
+    --mmr-text: #999999;
     --mmr-muted: #929098;
 
     width: 100%;
@@ -26,7 +27,7 @@
     font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22px;
     text-align: left;
 }
 
@@ -69,7 +70,7 @@
 
 .mm-role .mmr-title {
     margin: 0;
-    color: var(--mmr-text);
+    color: var(--mmr-title-color);
     font-family: 'Cinzel Decorative', Georgia, serif;
     font-size: 30px;
     font-weight: 700;
@@ -95,7 +96,7 @@
     font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22px;
     text-align: justify;
     overflow-wrap: break-word;
 }
@@ -219,5 +220,5 @@
 }
 
 /* ==================================================
-   END — MEMENTO MORI NARRATIVE V1.1
+   END — MEMENTO MORI NARRATIVE V1.2
    ================================================== */
