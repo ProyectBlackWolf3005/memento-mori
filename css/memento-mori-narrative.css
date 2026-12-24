@@ -1,0 +1,214 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap');
+
+/* ==================================================
+   MEMENTO MORI — NARRATIVE V1.0
+   Ethan Fraser · Legacy of Thanatos
+   ================================================== */
+
+/* 01 — CONFIGURACIÓN GENERAL */
+
+.mm-role {
+    --mmr-background: #15161c;
+    --mmr-border: #494d5c;
+    --mmr-accent: #aaa5c2;
+    --mmr-text: #d5d4da;
+    --mmr-muted: #929098;
+
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--mmr-background);
+    border: 1px solid var(--mmr-border);
+    color: var(--mmr-text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: left;
+}
+
+.mm-role * {
+    box-sizing: border-box;
+}
+
+/* 02 — ENCABEZADO */
+
+.mm-role .mmr-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--mmr-border);
+}
+
+.mm-role .mmr-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--mmr-border);
+    border-radius: 50%;
+    color: var(--mmr-accent);
+}
+
+.mm-role .mmr-emblem em {
+    margin: 0;
+    color: var(--mmr-accent) !important;
+    font-size: 24px;
+}
+
+.mm-role .mmr-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.mm-role .mmr-title {
+    margin: 0;
+    color: var(--mmr-text);
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.mm-role .mmr-data {
+    margin-top: 6px;
+    color: var(--mmr-muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* 03 — NARRATIVA */
+
+.mm-role .mmr-text {
+    padding: 26px 0;
+    color: var(--mmr-text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 22px;
+    text-align: justify;
+    overflow-wrap: break-word;
+}
+
+/* Diálogos y negritas automáticas */
+
+.mm-role .mmr-text b,
+.mm-role .mmr-text strong {
+    color: var(--mmr-accent);
+    font-weight: bold;
+}
+
+/* Enlaces y menciones */
+
+.mm-role .mmr-text a {
+    color: var(--mmr-accent);
+    text-decoration: underline;
+}
+
+/* Imágenes dentro de la narrativa */
+
+.mm-role .mmr-text img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 04 — PIE EDITABLE */
+
+.mm-role .mmr-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--mmr-border);
+    color: var(--mmr-muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 19px;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.mm-role .mmr-footer b,
+.mm-role .mmr-footer strong {
+    color: var(--mmr-accent);
+    font-weight: bold;
+}
+
+.mm-role .mmr-footer a {
+    color: var(--mmr-accent);
+}
+
+.mm-role .mmr-footer i {
+    color: var(--mmr-accent);
+}
+
+/* Ocultar el pie si se deja completamente vacío */
+
+.mm-role .mmr-footer:empty {
+    display: none;
+}
+
+/* 05 — COMPATIBILIDAD CON EL FORO */
+
+/* Eliminar únicamente los saltos estructurales */
+
+.mm-role > br,
+.mm-role .mmr-header > br,
+.mm-role .mmr-emblem > br,
+.mm-role .mmr-heading > br {
+    display: none !important;
+}
+
+/* Los saltos dentro de la narrativa y del pie
+   se mantienen para permitir el uso normal de BBCode. */
+
+/* 06 — ADAPTACIÓN MÓVIL */
+
+@media (max-width: 600px) {
+
+    .mm-role {
+        padding: 18px;
+        margin: 12px auto;
+    }
+
+    .mm-role .mmr-header {
+        gap: 12px;
+        padding-bottom: 18px;
+    }
+
+    .mm-role .mmr-emblem {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .mm-role .mmr-emblem em {
+        font-size: 20px;
+    }
+
+    .mm-role .mmr-title {
+        font-size: 22px;
+    }
+
+    .mm-role .mmr-data {
+        font-size: 11px;
+    }
+
+    .mm-role .mmr-text {
+        padding: 22px 0;
+    }
+
+    .mm-role .mmr-footer {
+        padding-top: 14px;
+    }
+}
+
+/* ==================================================
+   END — MEMENTO MORI NARRATIVE V1.0
+   ================================================== */
