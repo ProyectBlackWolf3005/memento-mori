@@ -2,30 +2,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap');
 
 /* ==================================================
-   MEMENTO MORI — NARRATIVE V1.0
+   MEMENTO MORI — NARRATIVE V1.1
    Ethan Fraser · Legacy of Thanatos
    ================================================== */
 
 /* 01 — CONFIGURACIÓN GENERAL */
 
 .mm-role {
-    --mmr-background: #15161c;
-    --mmr-border: #494d5c;
+    --mmr-background: #131418;
+    --mmr-border: #343640;
     --mmr-accent: #aaa5c2;
     --mmr-text: #d5d4da;
     --mmr-muted: #929098;
 
     width: 100%;
-    max-width: 650px;
+    max-width: 700px;
     margin: 20px auto;
-    padding: 24px;
+    padding: 26px;
     box-sizing: border-box;
     background: var(--mmr-background);
     border: 1px solid var(--mmr-border);
     color: var(--mmr-text);
-    font-family: Arial, sans-serif;
+    font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 14px;
-    line-height: 22px;
+    font-weight: 400;
+    line-height: 21px;
     text-align: left;
 }
 
@@ -79,9 +80,9 @@
 .mm-role .mmr-data {
     margin-top: 6px;
     color: var(--mmr-muted);
-    font-family: Arial, sans-serif;
+    font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 12px;
-    font-weight: normal;
+    font-weight: 400;
     line-height: 1.5;
     overflow-wrap: break-word;
 }
@@ -91,10 +92,10 @@
 .mm-role .mmr-text {
     padding: 26px 0;
     color: var(--mmr-text);
-    font-family: Arial, sans-serif;
+    font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 14px;
-    font-weight: normal;
-    line-height: 22px;
+    font-weight: 400;
+    line-height: 21px;
     text-align: justify;
     overflow-wrap: break-word;
 }
@@ -104,7 +105,14 @@
 .mm-role .mmr-text b,
 .mm-role .mmr-text strong {
     color: var(--mmr-accent);
-    font-weight: bold;
+    font-weight: 700;
+}
+
+/* Cursivas */
+
+.mm-role .mmr-text i,
+.mm-role .mmr-text em {
+    font-style: italic;
 }
 
 /* Enlaces y menciones */
@@ -127,8 +135,9 @@
     padding-top: 16px;
     border-top: 1px solid var(--mmr-border);
     color: var(--mmr-muted);
-    font-family: Arial, sans-serif;
+    font-family: 'Host Grotesk', Arial, sans-serif;
     font-size: 12px;
+    font-weight: 400;
     line-height: 19px;
     text-align: left;
     overflow-wrap: break-word;
@@ -137,7 +146,7 @@
 .mm-role .mmr-footer b,
 .mm-role .mmr-footer strong {
     color: var(--mmr-accent);
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .mm-role .mmr-footer a {
@@ -148,7 +157,7 @@
     color: var(--mmr-accent);
 }
 
-/* Ocultar el pie si se deja completamente vacío */
+/* Ocultar el pie si está completamente vacío */
 
 .mm-role .mmr-footer:empty {
     display: none;
@@ -210,5 +219,5 @@
 }
 
 /* ==================================================
-   END — MEMENTO MORI NARRATIVE V1.0
+   END — MEMENTO MORI NARRATIVE V1.1
    ================================================== */
